@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -23,7 +22,7 @@
         }
 
         /* --- Basis Instellingen --- */
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -156,6 +155,12 @@
             background-color: var(--primary-pink-hover);
             color: #FFFFFF !important;
             transform: translateY(-1px);
+        }
+
+        .btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
         }
 
         .btn-outline {
@@ -501,9 +506,21 @@
         /* --- Contact --- */
         .contact-grid {
             display: grid;
-            grid-template-columns: 1fr;
-            max-width: 600px;
+            grid-template-columns: minmax(250px, 0.72fr) minmax(0, 1.55fr);
+            gap: 3rem;
+            align-items: start;
+            max-width: var(--max-width);
             margin: 0 auto;
+        }
+
+        .contact-details {
+            padding-top: 2.25rem;
+        }
+
+        .contact-details h3 {
+            margin-bottom: 1.4rem;
+            color: var(--accent-brown);
+            font-size: 1.35rem;
         }
 
         .contact-info-list {
@@ -512,7 +529,7 @@
         }
 
         .contact-info-list li {
-            margin-bottom: 1.2rem;
+            margin-bottom: 1.25rem;
             text-align: left;
         }
 
@@ -520,10 +537,91 @@
             display: block;
             color: var(--text-main);
             font-size: 0.95rem;
+            margin-bottom: 0.15rem;
         }
 
         .contact-info-list a {
             word-break: break-word;
+        }
+
+        /* --- Contactformulier --- */
+        .contact-form-card {
+            background: var(--surface-color);
+            padding: 2.25rem 2.5rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(74, 62, 61, 0.05);
+        }
+
+        .contact-form-card h3 {
+            margin-bottom: 1.4rem;
+            color: var(--accent-brown);
+            font-size: 1.35rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 0.92rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-family: var(--font-family);
+            font-size: 0.98rem;
+            color: var(--text-main);
+            background-color: var(--bg-color);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-pink-hover);
+            box-shadow: 0 0 0 3px rgba(232, 165, 152, 0.28);
+            background-color: var(--surface-color);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        .form-status {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--accent-brown);
+            text-align: left;
+            min-height: 1.4em;
+        }
+
+        /* Honeypot buiten beeld zonder display:none */
+        .honeypot-field {
+            position: absolute;
+            left: -9999px;
         }
 
         /* --- Footer --- */
@@ -542,8 +640,12 @@
 
         /* --- Responsive Design --- */
         @media (max-width: 900px) {
-            .edu-grid, .about-grid {
+            .edu-grid, .about-grid, .contact-grid {
                 grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .contact-details {
+                padding-top: 0;
             }
             .compact-list li {
                 white-space: normal;
@@ -561,6 +663,19 @@
 
             .pricing-box {
                 padding: 1.5rem 1rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .contact-form-card {
+                padding: 1.5rem 1.2rem;
+            }
+
+            .form-actions .btn {
+                width: 100%;
             }
 
             .hero-grid {
@@ -745,6 +860,7 @@
                         </li>
                         <li>
                             <span class="year-tag">2026</span> — <strong>Orale restrictieve frenula</strong> <span class="inst-tag">(Hanne Pellens)</span>
+                        </li>
                         <li>
                             <span class="year-tag">2026</span> — <strong>Congres Zuigproblemen</strong> <span class="inst-tag">(Artevelde)</span>
                         </li>
@@ -862,7 +978,7 @@
                 </div>
 
                 <div class="pricing-notice-2027">
-                    * Tarieven en terugbetaling zullen wijzigen vanaf 2027
+- Tarieven en terugbetaling zullen wijzigen vanaf 2027
                 </div>
             </div>
         </div>
@@ -872,10 +988,10 @@
     <section id="contact">
         <div class="container">
             <h2 class="section-title">Neem Contact Op</h2>
-            <p class="section-subtitle">Heb je een vraag of wil je een intakegesprek inplannen? Neem gerust rechtstreeks contact op via onderstaande gegevens.</p>
+            <p class="section-subtitle">Heb je een vraag of wil je een intakegesprek inplannen? Neem gerust rechtstreeks contact op via onderstaande gegevens of het formulier.</p>
 
             <div class="contact-grid">
-                <div>
+                <div class="contact-details">
                     <h3>Contactgegevens</h3>
                     <p style="text-align: left;">Aarzel niet om te bellen of te mailen. Tijdens sessies staat de telefoon op stil, maar laat gerust een bericht achter.</p>
                     
@@ -893,6 +1009,50 @@
                             <span>6-09041-22-802</span>
                         </li>
                     </ul>
+                </div>
+
+                <div class="contact-form-card">
+                    <h3>Contactformulier</h3>
+                    <form id="contactForm" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactName">Naam</label>
+                                <input id="contactName" name="name" type="text" class="form-control" required maxlength="200" autocomplete="name" placeholder="Jouw naam / naam kind">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactEmail">E-mailadres</label>
+                                <input id="contactEmail" name="email" type="email" class="form-control" required maxlength="200" autocomplete="email" placeholder="naam@voorbeeld.be">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactPhone">Telefoonnummer</label>
+                                <input id="contactPhone" name="phone" type="tel" class="form-control" maxlength="50" autocomplete="tel" placeholder="04xx xx xx xx">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactReferrer">Verwijzer</label>
+                                <input id="contactReferrer" name="referrer" type="text" class="form-control" maxlength="200" placeholder="Bv. huisarts, tandarts, orthodontist">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactMessage">Bericht</label>
+                            <textarea id="contactMessage" name="message" class="form-control" required maxlength="5000" rows="5" placeholder="Waarmee kan ik je helpen?"></textarea>
+                        </div>
+
+                        <div class="honeypot-field" aria-hidden="true">
+                            <label for="contactBotcheck">Laat dit veld leeg</label>
+                            <input id="contactBotcheck" name="botcheck" type="text" tabindex="-1" autocomplete="off">
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" id="contactSubmitBtn" class="btn">Bericht versturen</button>
+                            <p id="contactStatus" class="form-status" role="status" aria-live="polite"></p>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>
@@ -921,6 +1081,43 @@
                 navLinks.classList.remove('active');
             });
         });
+
+        // Google Apps Script web-app endpoint voor het contactformulier
+        const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxTRByrjaTG_RzWyJLFw17ZTlREfgU3KR7bOpqmMmqeQVL5Xhz6BV4P_F0GCEHFbjxyHA/exec';
+
+        const contactForm = document.getElementById('contactForm');
+        const contactSubmitBtn = document.getElementById('contactSubmitBtn');
+        const contactStatus = document.getElementById('contactStatus');
+
+        if (contactForm && contactSubmitBtn && contactStatus) {
+            contactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!contactForm.reportValidity()) return;
+
+                const originalBtnText = contactSubmitBtn.textContent;
+                contactSubmitBtn.disabled = true;
+                contactSubmitBtn.textContent = 'Bezig met verzenden...';
+                contactStatus.textContent = '';
+
+                try {
+                    const res = await fetch(ENDPOINT, {
+                        method: 'POST',
+                        body: new URLSearchParams(new FormData(contactForm))
+                    });
+                    const data = JSON.parse(await res.text());
+                    if (!data.ok) throw new Error(data.error || 'Server weigerde');
+
+                    contactForm.reset();
+                    contactStatus.textContent = 'Bedankt, je bericht is verzonden.';
+                } catch (err) {
+                    console.error('[contactformulier]', err);
+                    contactStatus.textContent = 'Verzenden mislukt. Probeer later opnieuw.';
+                } finally {
+                    contactSubmitBtn.disabled = false;
+                    contactSubmitBtn.textContent = originalBtnText;
+                }
+            });
+        }
     </script>
 </body>
 </html>
